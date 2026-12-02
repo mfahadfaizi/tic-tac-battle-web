@@ -1129,3 +1129,164 @@ textarea.form-control {
     justify-content: center;
   }
 }
+
+/* Editorial Strategy Guides, Rules Table & FAQ */
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.strategy-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 24px;
+}
+
+.strategy-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.strategy-card p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+
+.strategy-card p:last-child {
+  margin-bottom: 0;
+}
+
+.strategy-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  background: var(--cobalt-tint);
+  color: var(--cobalt);
+  margin-bottom: 10px;
+}
+
+.rules-table-wrap {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  overflow-x: auto;
+}
+
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.rules-table th,
+.rules-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rules-table th {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--paper-alt);
+  border-bottom: 2px solid var(--ink);
+}
+
+.rules-table tr:last-child td {
+  border-bottom: none;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-hard);
+}
+
+.faq-item h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.02rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.faq-item p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.article-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.article-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 28px;
+}
+
+.article-card h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.45rem;
+  margin-bottom: 12px;
+}
+
+.article-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  margin: 18px 0 8px;
+}
+
+.article-card p,
+.article-card li {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.article-card p {
+  margin-bottom: 12px;
+}
+
+.article-card ul {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+.article-card li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 780px) {
+  .strategy-grid,
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}

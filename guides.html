@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe Strategy Guide, Minimax AI &amp; 3x3–9x9 Rules — Tic Tac Battle</title>
+  <meta name="description" content="Master Tic Tac Toe and Noughts and Crosses from 3x3 to 9x9 grids. Learn the Fork strategy, center vs corner openings, Minimax AI game theory, ELO ratings, and Weekly Tournament scoring." />
+  <link rel="canonical" href="https://mfahadfaizi.github.io/tic-tac-battle-web/guides.html" />
+  <link rel="icon" type="image/png" href="./assets/app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Google AdSense Library -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8814260653330173" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon" src="./assets/app_icon.png" alt="Tic Tac Battle icon" />
+        <span class="brand-wordmark">
+          <span class="brand-name">Tic Tac Battle</span>
+          <span class="brand-tag">Online &amp; AI Board Game</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="guides.html">Strategy Guide</a></li>
+        <li><a href="index.html#modes">Game Modes</a></li>
+        <li><a href="index.html#rules">Rules &amp; Scoring</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a class="nav-cta" href="contact.html">Support</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-x">X</span>
+          <span>&amp;</span>
+          <span class="eyebrow-o">O</span>
+          <span>&middot; Complete Strategy &amp; Game Theory Academy</span>
+        </div>
+        <h1>Mastering Tic Tac Toe: From 3&times;3 Openings to 9&times;9 Tactical Grids</h1>
+        <p>
+          Whether you are learning how to force a win on a classic 3&times;3 board, studying how our Minimax AI evaluates thousands of future moves, or competing in 6&times;6 to 9&times;9 Weekly Tournaments, this guide breaks down every winning principle.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-stack">
+        <article class="article-card">
+          <span class="strategy-tag">Chapter 1 &middot; Classic 3&times;3 Mastery</span>
+          <h2>1. The Game Theory of 3&times;3 Tic-Tac-Toe</h2>
+          <p>
+            Classic 3&times;3 Tic-Tac-Toe (also known as Noughts and Crosses) has 255,168 possible games, yet only 138 terminal board positions exist when accounting for rotations and reflections. Because it is a solved zero-sum game, two players using optimal strategy will always force a draw—meaning victory goes to the player who best exploits subtle positional mistakes.
+          </p>
+          <h3>Corner Opening vs. Center Opening</h3>
+          <p>
+            As the first player (<strong>X</strong>), opening in one of the four corners gives your opponent (<strong>O</strong>) the highest chance of making a fatal error. Out of the eight remaining squares, <strong>only one response (the center square) guarantees a draw</strong> for O. If O responds in any edge or any other corner, X can force a guaranteed win through a double-threat fork.
+          </p>
+          <h3>How to Build a Winning Fork</h3>
+          <p>
+            A <strong>fork</strong> occurs when you create two simultaneous threats to complete three-in-a-row on the next turn. Since your opponent can only block one line per move, a properly constructed fork guarantees victory.
+          </p>
+          <ul>
+            <li><strong>Step 1:</strong> Place X in the top-left corner.</li>
+            <li><strong>Step 2:</strong> If O avoids the center, place your second X in the opposite (bottom-right) corner or an adjacent open corner with an unblocked line.</li>
+            <li><strong>Step 3:</strong> Claim the third corner that intersects two open rows/columns/diagonals—creating an unstoppable dual threat.</li>
+          </ul>
+        </article>
+
+        <!-- Clean Editorial AdSense Placement -->
+        <div class="ad-container">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-8814260653330173"
+               data-ad-slot="4510985756"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+
+        <article class="article-card">
+          <span class="strategy-tag">Chapter 2 &middot; Artificial Intelligence</span>
+          <h2>2. How the Minimax AI Engine Thinks</h2>
+          <p>
+            In Tic Tac Battle's <strong>Hard (Minimax Master)</strong> difficulty, the AI does not rely on hardcoded scripts or lucky guesses. Instead, it runs a recursive <strong>Minimax search algorithm</strong> that simulates every legal move, every possible counter-move, and every outcome down to the end of the game.
+          </p>
+          <ul>
+            <li><strong>Winning Terminal States (+10 &minus; depth):</strong> The AI prioritizes faster wins by subtracting the recursion depth from +10. If a win is available in 1 move, it scores higher than a win in 3 moves.</li>
+            <li><strong>Losing Terminal States (depth &minus; 10):</strong> If a human player sets up a trap, the AI selects the defensive path that delays defeat the longest or forces a draw.</li>
+            <li><strong>Draw States (0):</strong> Against optimal human play, the AI evaluates every branch to 0 and locks down the board defensively.</li>
+          </ul>
+          <p>
+            For larger boards (4&times;4 through 9&times;9), where the full search tree grows exponentially into trillions of states, our engine combines heuristic line evaluation with tactical threat detection—scanning for open 3-in-a-row and 4-in-a-row forks before selecting the highest-value intersection.
+          </p>
+        </article>
+
+        <article class="article-card">
+          <span class="strategy-tag">Chapter 3 &middot; Extended Grids (4&times;4 to 9&times;9)</span>
+          <h2>3. Tactics for 4&times;4, 5&times;5, and 6&times;6–9&times;9 Boards</h2>
+          <p>
+            Expanding beyond 3&times;3 transforms Tic-Tac-Toe into a deep tactical strategy game similar to Gomoku and Connect-4. Because draws become far rarer on larger grids, attacking tempo and diagonal control matter much more than pure memorization.
+          </p>
+          <ul>
+            <li><strong>4&times;4 &amp; 5&times;5 Grids (Win Condition: 4 in a row):</strong> Control the central 2&times;2 or 3&times;3 zone early. Squares near the center participate in horizontal, vertical, and diagonal winning lines simultaneously, giving each mark maximum flexibility.</li>
+            <li><strong>6&times;6 to 9&times;9 Grids (Win Condition: 5 in a row):</strong> Watch closely for <em>open threes</em> (three marks in a row with empty squares on both ends). An unblocked open three immediately becomes an unstoppable open four on the next turn.</li>
+            <li><strong>15-Second Turn Clock:</strong> Online matches enforce a strict 15-second turn timer. Plan your next fork while your opponent is thinking so you never lose tempo or forfeit a turn.</li>
+          </ul>
+        </article>
+
+        <article class="article-card">
+          <span class="strategy-tag">Chapter 4 &middot; Competitive Ranking</span>
+          <h2>4. ELO Rating vs. Weekly Tournament Points</h2>
+          <p>
+            Tic Tac Battle separates your lifetime skill rating from your weekly seasonal competition so every Monday gives all players a fair shot at the top 50 prizes:
+          </p>
+          <ul>
+            <li><strong>ELO Rating (Lifetime Skill):</strong> Starts at 1000 and adjusts based on the rating gap between you and your opponent. Defeating a higher-rated opponent awards a larger ELO boost.</li>
+            <li><strong>Weekly Tournament Points (Resets Monday 00:00 UTC):</strong> Every completed online match awards tournament points scaled by board size—from 30 pts for a 3&times;3 win up to 120 pts for a 9&times;9 win. Even in defeat, players earn consolation points because a play ticket was spent.</li>
+            <li><strong>Sunday Night Rewards:</strong> Top 50 players on the weekly leaderboard unlock automatic Ad-Free gaming rewards (24 hours for 1st place, 12 hours for 2nd, 6 hours for 3rd, and 30 minutes for ranks 4–50).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Tic Tac Battle: Online &amp; AI</strong>
+        <p>A strategic multiplayer tabletop game built with Flutter &amp; Firebase.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="guides.html">Strategy Guide</a></li>
+            <li><a href="index.html#modes">Modes</a></li>
+            <li><a href="index.html#rules">Rules &amp; Scoring</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal &amp; Policy</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="contact.html">Support / Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>&copy; 2026 Muhammad Fahad Qureshi. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function initNav() {
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      if (!navToggle || !navLinks) return;
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        navToggle.innerHTML = isOpen ? '&times;' : '&#9776;';
+      });
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.innerHTML = '&#9776;';
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+          navLinks.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.innerHTML = '&#9776;';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
