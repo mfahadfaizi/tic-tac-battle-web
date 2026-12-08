@@ -1024,6 +1024,12 @@ textarea.form-control {
   position: relative;
   overflow: hidden;
 }
+.ad-container:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
+.ad-container ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
 .ad-container ins.adsbygoogle {
   min-height: 0;
   transition: all 0.3s ease;
