@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mfahadfaizi.github.io/tic-tac-battle-web/sitemap.xml

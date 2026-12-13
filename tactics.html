@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extended 4x4–9x9 Grid Tactics, ELO Math &amp; Tournament Guide — Tic Tac Battle</title>
+  <meta name="description" content="In-depth guide to 4x4, 5x5, 6x6, 7x7, 8x8, and 9x9 Tic Tac Toe tactics, open-three forks, ELO rating math, and Weekly Tournament scoring in Tic Tac Battle." />
+  <link rel="canonical" href="https://mfahadfaizi.github.io/tic-tac-battle-web/tactics.html" />
+  <link rel="icon" type="image/png" href="./assets/app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Google AdSense Library -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8814260653330173" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon" src="./assets/app_icon.png" alt="Tic Tac Battle icon" />
+        <span class="brand-wordmark">
+          <span class="brand-name">Tic Tac Battle</span>
+          <span class="brand-tag">Online &amp; AI Board Game</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="guides.html">Strategy Guide</a></li>
+        <li><a class="active" href="tactics.html">Extended Tactics</a></li>
+        <li><a href="index.html#rules">Rules &amp; Scoring</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a class="nav-cta" href="contact.html">Support</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-x">X</span>
+          <span>&amp;</span>
+          <span class="eyebrow-o">O</span>
+          <span>&middot; Extended Grid Tactics &amp; Competitive Math</span>
+        </div>
+        <h1>Extended 4&times;4 to 9&times;9 Grid Tactics, ELO Math &amp; Tournament Rules</h1>
+        <p>
+          Once you move beyond the classic 3&times;3 board, Tic-Tac-Toe stops being a solved draw and becomes a fast-paced positional battle. This guide explains line geometry, open-three forks, ELO rating calculations, and how to climb the Weekly Tournament leaderboard.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container article-stack">
+        <article class="article-card">
+          <span class="strategy-tag">Part 1 &middot; 4&times;4 &amp; 5&times;5 Geometry</span>
+          <h2>1. Why 4-in-a-Row Changes Everything</h2>
+          <p>
+            On a classic 3&times;3 board, there are only 8 winning lines (3 rows, 3 columns, and 2 diagonals). When you step up to a <strong>4&times;4</strong> or <strong>5&times;5</strong> grid with a <strong>4-in-a-row win condition</strong>, the tactical landscape shifts dramatically:
+          </p>
+          <ul>
+            <li><strong>4&times;4 Grid (16 squares, 10 winning lines):</strong> Every corner participates in 3 winning lines, while the four center squares participate in 3 lines each. Because a single block can stop a 4-in-a-row threat, the winning player must build <em>intersecting 3-in-a-row threats</em> simultaneously.</li>
+            <li><strong>5&times;5 Grid (25 squares, 28 winning 4-cell segments):</strong> The central 3&times;3 cluster is the most valuable territory on the board. A mark in the exact center <code>(3,3)</code> touches 12 different 4-in-a-row winning segments!</li>
+            <li><strong>Avoid the Edge Trap:</strong> Placing early marks along the outer border on a 5&times;5 board wastes tempo because outer cells participate in far fewer diagonal segments.</li>
+          </ul>
+        </article>
+
+        <article class="article-card">
+          <span class="strategy-tag">Part 2 &middot; 6&times;6 to 9&times;9 (5-in-a-Row)</span>
+          <h2>2. Mastering 5-in-a-Row on 6&times;6 through 9&times;9 Boards</h2>
+          <p>
+            Boards from <strong>6&times;6 up to 9&times;9</strong> use a <strong>5-in-a-row</strong> win condition, similar to Freestyle Gomoku. On an 81-square 9&times;9 board, brute-force memorization is impossible—winning depends on pattern recognition and initiative (<em>tempo</em>).
+          </p>
+          <h3>The Three Core Patterns</h3>
+          <ul>
+            <li><strong>Open Three (<code>_ X X X _</code>):</strong> Three consecutive marks with empty squares on both ends. If your opponent ignores an Open Three, you create an <strong>Open Four</strong> (<code>_ X X X X _</code>) on your next move, which cannot be blocked in a single turn.</li>
+            <li><strong>Broken Three (<code>_ X X _ X _</code>):</strong> Just as dangerous as an Open Three, and harder for opponents to spot under a 15-second turn clock. Filling the gap turns it into an immediate Open Four.</li>
+            <li><strong>Double-Three Fork:</strong> Placing a single mark that creates two Open Threes (or one Open Three + one Closed Four) at the same time. Because the defender can only block one line per turn, a Double-Three Fork guarantees victory.</li>
+          </ul>
+          <p>
+            When defending on large grids, always prioritize blocking an opponent's <strong>Closed Four</strong> (four in a row with one end open) first, then immediately look for counter-threats that force your opponent to defend rather than letting them keep attacking initiative.
+          </p>
+        </article>
+
+        <!-- Clean Editorial AdSense Placement -->
+        <div class="ad-container">
+          <div class="ad-label">Advertisement</div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-8814260653330173"
+               data-ad-slot="4510985756"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+
+        <article class="article-card">
+          <span class="strategy-tag">Part 3 &middot; Competitive Math</span>
+          <h2>3. How ELO Rating &amp; Weekly Tournament Points Work</h2>
+          <p>
+            Tic Tac Battle separates your <strong>permanent skill rating (ELO)</strong> from your <strong>Weekly Tournament Points</strong> so that both long-term mastery and fresh weekly competition stay fair:
+          </p>
+          <ul>
+            <li><strong>Permanent ELO Rating:</strong> Every new account starts at <code>1000 ELO</code>. Beating a higher-rated opponent awards more ELO points than beating a lower-rated opponent. Your ELO never resets, serving as your all-time skill rank.</li>
+            <li><strong>Weekly Tournament Points (Resets Every Monday 00:00 UTC):</strong> Every Monday, all players start the weekly race at 0 Tournament Points. Playing online matches with Play Tickets earns Tournament Points scaled by grid size—for example, <strong>+30 pts</strong> for a 3&times;3 win (<strong>+5 pts</strong> on loss), <strong>+45 pts</strong> for a 4&times;4 win (<strong>+7 pts</strong> on loss), scaling all the way up to 9&times;9!</li>
+            <li><strong>No Point Deductions on Ticket Matches:</strong> Because online matchmaking uses a Play Ticket, losing a match never subtracts Tournament Points—every completed match moves you forward.</li>
+            <li><strong>Top-50 Sunday Night Rewards:</strong> At the end of each week, Rank #1 wins <strong>24 hours of Ad-Free Play</strong>, Rank #2 wins <strong>12 hours</strong>, Rank #3 wins <strong>6 hours</strong>, and Ranks #4–#50 win <strong>30 minutes</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="article-card">
+          <span class="strategy-tag">Part 4 &middot; Fair Play &amp; Customization</span>
+          <h2>4. Board Themes, Turn Timers &amp; Fair Play Standards</h2>
+          <p>
+            High-contrast visual clarity helps reduce misclicks on dense 7&times;7, 8&times;8, and 9&times;9 boards. Tic Tac Battle includes six instant-switch board themes—<strong>Classic</strong>, <strong>Ocean</strong>, <strong>Forest</strong>, <strong>Royal</strong>, <strong>Sunset</strong>, and <strong>Cyberpunk</strong>—so you can switch palettes mid-match without losing focus.
+          </p>
+          <p>
+            Online matches enforce a <strong>15-second turn timer</strong> to keep games brisk and prevent stalling, along with in-game reaction muting and player reporting to maintain a respectful, cheat-free competitive arena.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app_icon.png" alt="Tic Tac Battle" />
+        <span>&copy; 2026 Tic Tac Battle &middot; Muhammad Fahad Qureshi</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="guides.html">Strategy Guide</a>
+        <a href="tactics.html">Extended Tactics</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var links = document.querySelector('.nav-links');
+      if (!btn || !links) return;
+      btn.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>
